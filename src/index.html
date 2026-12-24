@@ -61,10 +61,9 @@ body{
     width:64px;
 }
 
-.sidebar.collapsed .logo .title,
-.sidebar.collapsed .logo .sub,
-.sidebar.collapsed .logo .creator,
-.sidebar.collapsed .logo-imgs,
+.sidebar.collapsed .brand .title,
+.sidebar.collapsed .brand .sub,
+.sidebar.collapsed .brand .creator,
 .sidebar.collapsed .site-switcher,
 .sidebar.collapsed .menu button span:last-child,
 .sidebar.collapsed .menu-group{
@@ -97,17 +96,17 @@ body{
     z-index:5;
 }
 
-.logo{
+.brand{
     padding:24px 20px;
     border-bottom:1px solid rgba(255,255,255,.1);
 }
 
-.logo .title{
+.brand .title{
     font-size:18px;
     font-weight:bold;
 }
 
-.logo .sub{
+.brand .sub{
     font-size:11px;
     color:#9eb5c8;
     margin-top:5px;
@@ -471,9 +470,9 @@ td{
         width:70px;
     }
 
-    .logo .title,
-    .logo .sub,
-    .logo .creator,
+    .brand .title,
+    .brand .sub,
+    .brand .creator,
     .site-switcher,
     .menu button span:last-child,
     .menu-group{
@@ -519,9 +518,9 @@ td{
     }
 
     /* 抽屜展開時要完整顯示文字/選單，覆蓋 900px 斷點的精簡圖示規則 */
-    .sidebar.mobile-open .logo .title,
-    .sidebar.mobile-open .logo .sub,
-    .sidebar.mobile-open .logo .creator,
+    .sidebar.mobile-open .brand .title,
+    .sidebar.mobile-open .brand .sub,
+    .sidebar.mobile-open .brand .creator,
     .sidebar.mobile-open .site-switcher,
     .sidebar.mobile-open .menu-group{
         display:block;
@@ -629,11 +628,7 @@ td{
 
 <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="收合／展開選單">‹</button>
 
-<div class="logo">
-    <div class="logo-imgs" style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;">
-        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="桃園市政府" style="height:56px;width:auto;border-radius:6px;background:#fff;padding:4px;">
-        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="桃園市政府水務局" style="height:56px;width:auto;">
-    </div>
+<div class="brand">
     <div class="title">AI-WRC 智慧平台</div>
     <div class="sub">Water Resource Center AI Management</div>
     <div class="creator" style="font-size:10px;color:#9aa5af;margin-top:4px;">創建者：HHHuang</div>

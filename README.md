@@ -130,6 +130,10 @@ MIT License，Copyright (c) 2026 HHHuang。詳見 [LICENSE](LICENSE)。
 
 ---
 
+## Telegram 查詢與推播範例
+
+Telegram 查詢與推播範例：[`telegram/`](telegram/) 內含 Python 標準函式庫 bot（指令查詢＋`/subscribe` 訂閱推播去重），token 只走環境變數、chat id 白名單，詳見 [telegram/README.md](telegram/README.md)。
+
 ## English
 
 # AI × ISO Water Resource Recovery Center Smart Management Platform (water-ai-iso)
@@ -276,6 +280,10 @@ suggested tool mapping and an HTTP-to-MCP wrapper configuration example).
 The service binds `127.0.0.1:8891` by default with no login authentication;
 do not expose it directly to a LAN or the internet, and confirm with the user
 before any write/delete operation.
+
+## Telegram query & push example
+
+Telegram query & push example: [`telegram/`](telegram/) contains a standard-library Python bot (command queries plus `/subscribe` subscription pushes with dedup); token via environment only, chat-ID allow-list — see [telegram/README.md](telegram/README.md).
 
 <!-- related-projects -->
 ## 相關專案 / Related projects

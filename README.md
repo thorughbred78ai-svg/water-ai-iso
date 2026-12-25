@@ -1,5 +1,22 @@
 # AI × ISO 水資源回收中心智慧管理平台（water-ai-iso）
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/water-ai-iso)](https://github.com/thorughbred78ai-svg/water-ai-iso/releases)
+[![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust)](https://www.rust-lang.org/)
+
+![AI × ISO 水資源回收中心智慧管理平台主畫面 / Screenshot](docs/screenshot.png)
+
+**快速啟動 / Quick start**（Linux x86_64 預編譯版 / prebuilt binary）：
+
+```bash
+curl -L https://github.com/thorughbred78ai-svg/water-ai-iso/releases/download/v1.0.0/water-ai-iso-v1.0.0-linux-x86_64.tar.gz | tar xz && ./water-ai-iso
+# 開啟 http://127.0.0.1:8891  (open in browser; PORT env var to change)
+```
+
+或由原始碼建置 / Or build from source: `cargo run --release`
+
+
+
 創作者：**HHHuang**
 
 以桃園市政府水務局轄下 12 座水資源回收中心為情境的智慧管理平台，

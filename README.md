@@ -1,5 +1,9 @@
 # AI × ISO 水資源回收中心智慧管理平台（water-ai-iso）
 
+[繁體中文](#繁體中文) | [English](#english)
+
+## 繁體中文
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/water-ai-iso)](https://github.com/thorughbred78ai-svg/water-ai-iso/releases)
 [![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust)](https://www.rust-lang.org/)
@@ -22,6 +26,10 @@ curl -L https://github.com/thorughbred78ai-svg/water-ai-iso/releases/download/v1
 以桃園市政府水務局轄下 12 座水資源回收中心為情境的智慧管理平台，
 原為單檔 HTML，現改為 Rust（axum）單一服務：前端內嵌於 binary，
 狀態由後端持久化至本機 `data/`，不再只依賴瀏覽器 localStorage。
+
+## 語言切換
+
+頂欄有 **繁中 / EN** 按鈕，可即時切換繁體中文/English：介面字串（標題/標籤/按鈕/選項/placeholder/tooltip/結果表頭/錯誤訊息/圖表與圖例，以及設備、製程、SOP/SMP 與 AI 建議等內建種子詞彙）雙語，切換自動重繪各模組，偏好存 localStorage（`water-ai-iso-lang`）。儲存資料不變：使用者輸入的紀錄、表單值與資料庫狀態值維持原文。限制：專有名詞（廠區名以羅馬拼音呈現，如 Taoyuan North、Puding、Zhongli）、官方文件標題與使用者輸入文字在英文模式下可能部分保留中文或以字典翻譯顯示；46 張內嵌 SOP 圖表圖片中的文字屬圖片內容，不翻譯。
 
 ## 功能
 
@@ -119,3 +127,135 @@ MIT License，Copyright (c) 2026 HHHuang。詳見 [LICENSE](LICENSE)。
 ## 記憶體分配器
 
 全域分配器採 [mimalloc](https://github.com/microsoft/mimalloc)（feature `mimalloc`，預設啟用）；以 `cargo build --release --no-default-features` 可改回系統分配器。小型服務建議設定環境變數 `MIMALLOC_ARENA_EAGER_COMMIT=0` 降低閒置 RSS。
+
+---
+
+## English
+
+# AI × ISO Water Resource Recovery Center Smart Management Platform (water-ai-iso)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/thorughbred78ai-svg/water-ai-iso)](https://github.com/thorughbred78ai-svg/water-ai-iso/releases)
+[![Rust](https://img.shields.io/badge/Rust-axum-orange?logo=rust)](https://www.rust-lang.org/)
+
+![AI × ISO Water Resource Recovery Center Smart Management Platform screenshot](docs/screenshot.png)
+
+**Quick start** (Linux x86_64 prebuilt binary):
+
+```bash
+curl -L https://github.com/thorughbred78ai-svg/water-ai-iso/releases/download/v1.0.0/water-ai-iso-v1.0.0-linux-x86_64.tar.gz | tar xz && ./water-ai-iso
+# Open http://127.0.0.1:8891  (PORT env var to change)
+```
+
+Or build from source: `cargo run --release`
+
+Creator: **HHHuang**
+
+A smart management platform set around the 12 water resource recovery centers under
+the Taoyuan City Government Water Resources Bureau. Originally a single-file HTML
+page, it is now a single Rust (axum) service: the front end is embedded in the
+binary and state is persisted by the back end to local `data/`, instead of relying
+only on browser localStorage.
+
+## Language
+
+The top bar has a **繁中 / EN** toggle for instant Traditional Chinese / English
+switching. Interface text (titles, labels, buttons, options, placeholders, tooltips,
+table headings, error messages, chart/legend labels, and the built-in seed vocabulary
+for equipment, processes, SOP/SMP items, and AI advice) is bilingual; switching
+re-renders all modules, and the preference is stored in `localStorage`
+(`water-ai-iso-lang`). Stored data is never modified: records you enter, form values,
+and status values in the database stay in their original form. Limitations: proper
+names (plant names are romanized, e.g. Taoyuan North, Puding, Zhongli), official
+document titles, and user-entered text may remain partly in Chinese or be shown
+dictionary-translated in English mode; the text inside the 46 embedded SOP chart
+images is part of the images and is not translated.
+
+## Features
+
+- **Taoyuan City overview**: cross-plant aggregation, Leaflet map (OpenStreetMap base map), plant distribution and risk status
+- **Operations management**: operations dashboard, SOP management, SMP management, inspection management (including QRCode online inspection reporting: `?report=insp&id=...&site=...` login-free reporting mode)
+- **AI smart management**: AI SOP assistant (AI water resource recovery center expert), AI error-proofing, AI operations assistant, AI Pilot
+- **ISO quality management**: training (including public training-resource links), ISO audit, KPI management
+- **Business decisions**: ROI / labor-benefit trial calculation, management reports (key operating indicator summary, key indicator trend charts, module status statistics, AI risk event summary, ROI/labor benefits; printable monthly reports)
+- **System settings**: cloud database connection (Supabase Free Tier; users enter their own Project URL and anon public key; local storage is used when not configured), Supabase Auth admin-login explanation and SQL
+- **Multi-plant switching**: 12 plants — Taoyuan North, Puding, Guishan, Daxi, Shimen, Fuxing, Sanmin, Yangmei, Wenqing Water Park, Luofu, Yisheng, and Zhongli — with independent data for the six modules at each plant
+
+Front-end external resources (CDN, network required): Supabase JS client, Leaflet,
+QRCode.js; everything else (including 46 embedded images) is embedded in the
+single-file HTML. The header agency logo image has been removed, leaving only the
+text title; the other 46 images are SOP and similar content images.
+
+## Architecture
+
+```
+Browser ── http://127.0.0.1:8891 ── Rust axum single binary
+                                     ├─ GET /                embedded front end (src/index.html)
+                                     ├─ GET /healthz         health check
+                                     ├─ GET /api/state       all state (startup restore)
+                                     ├─ GET /api/state/{key} read one key
+                                     ├─ PUT /api/state/{key} write one key (10 MB limit)
+                                     └─ DELETE /api/state/{key}
+                                          └─ data/{key}.json (atomic writes)
+```
+
+- The `wai_*` state that originally lived only in localStorage (per-plant SOP/SMP/inspection/process/training/ROI, risk weights and confirmation records, dashboard history, Pilot progress, SOP chart overrides, plant profile links, current plant, sidebar state, and user-entered Supabase connection settings) is mirrored to the back end by a shim injected in the front end: restored synchronously at startup, written back on change; localStorage remains as a fallback, so it still works when the back end is unavailable (e.g. opening the single file via `file://`).
+- Key sanitization: only `[A-Za-z0-9_-]{1,128}` allowed, preventing path traversal; 10 MB limit per key.
+- Supabase settings are saved by the back end under `data/` (listed in `.gitignore`) and never enter the repository; once Supabase is configured, data syncs to the cloud first and falls back to local automatically on failure.
+- Binds `127.0.0.1` only, not exposed externally; for remote access, add your own reverse proxy/VPN with authentication.
+
+## Build and run
+
+Requires Rust (stable).
+
+```bash
+cargo build --release
+./target/release/water-ai-iso        # http://127.0.0.1:8891
+```
+
+Environment variables:
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `PORT` | `8891` | Listening port (bound to 127.0.0.1) |
+| `DATA_DIR` | `./data` | Directory for state JSON files |
+
+Example systemd user service (`~/.config/systemd/user/water-ai-iso.service`):
+
+```ini
+[Unit]
+Description=AI x ISO water resource center platform (Rust)
+After=network.target
+
+[Service]
+WorkingDirectory=%h/projects/water-ai-iso
+ExecStart=%h/projects/water-ai-iso/target/release/water-ai-iso
+Environment=PORT=8891
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+```
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now water-ai-iso.service
+```
+
+## Data and privacy
+
+- Seed data is demonstration content (equipment SOP/SMP lists, inspection examples, training and ROI examples); people are demo labels such as "Staff Wang / Staff Li / Staff Chen"; plant profile links point to public government introduction pages.
+- This repo contains no keys, passwords, or personal data; Supabase connection information is entered by the user on the system settings page and stored only in local `data/` and the browser.
+- AI judgments, risk scores, and ROI are demonstration outputs of front-end rules/trial models; actual operational decisions should be verified and judged by professionals.
+
+## License
+
+MIT License, Copyright (c) 2026 HHHuang. See [LICENSE](LICENSE).
+
+## Memory allocator
+
+The global allocator is [mimalloc](https://github.com/microsoft/mimalloc) (feature
+`mimalloc`, enabled by default); build with
+`cargo build --release --no-default-features` to return to the system allocator. For
+small services, setting `MIMALLOC_ARENA_EAGER_COMMIT=0` is recommended to lower idle RSS.

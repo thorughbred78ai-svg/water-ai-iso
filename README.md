@@ -260,6 +260,23 @@ The global allocator is [mimalloc](https://github.com/microsoft/mimalloc) (featu
 `cargo build --release --no-default-features` to return to the system allocator. For
 small services, setting `MIMALLOC_ARENA_EAGER_COMMIT=0` is recommended to lower idle RSS.
 
+## AI Agent / Skill / MCP
+
+**繁體中文：** 本 repo 附 [SKILL.md](SKILL.md)（供 AI agent 判斷何時使用本工具、
+如何啟動與呼叫）、[docs/API.md](docs/API.md)（依實際路由盤點的 HTTP API）與
+[mcp/README.md](mcp/README.md)（**未內建 MCP server**，僅提供建議 tool 映射與
+HTTP-to-MCP wrapper 設定範例）。服務預設綁定 `127.0.0.1:8891`、無登入驗證，
+請勿直接暴露到區域網路或網際網路；寫入/刪除類操作應先經使用者確認。
+
+**English:** This repo includes [SKILL.md](SKILL.md) (when an AI agent should
+use this tool, how to start and call it), [docs/API.md](docs/API.md) (the
+HTTP API as inventoried from the actual routes), and
+[mcp/README.md](mcp/README.md) (**no MCP server is bundled** — only a
+suggested tool mapping and an HTTP-to-MCP wrapper configuration example).
+The service binds `127.0.0.1:8891` by default with no login authentication;
+do not expose it directly to a LAN or the internet, and confirm with the user
+before any write/delete operation.
+
 <!-- related-projects -->
 ## 相關專案 / Related projects
 

@@ -10,6 +10,13 @@
 //! - 僅綁定 127.0.0.1；埠號由環境變數 `PORT` 控制（預設 8891），
 //!   資料目錄由 `DATA_DIR` 控制（預設 `./data`）。
 
+
+// 全域記憶體分配器：mimalloc（Microsoft 維護，小體積、高效能；
+// 可用 --no-default-features 關閉，改回系統分配器）。
+#[cfg(feature = "mimalloc")]
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 use axum::{
     body::Bytes,
     extract::{DefaultBodyLimit, Path, State},

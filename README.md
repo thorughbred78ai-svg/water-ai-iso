@@ -1,3 +1,19 @@
+# Water AI ISO — Smart wastewater plant management
+
+> **Pain point:** Treatment plants juggle ISO process and operations data. This platform brings AI-assisted smart management to reclamation centers.
+
+[English](#english) | [繁體中文](#zh-tw)
+
+**One-line install:** `git clone https://github.com/thorughbred78ai-svg/water-ai-iso && cd water-ai-iso && cargo run --release → http://127.0.0.1:8891`
+
+![screenshot](docs/screenshot.png)
+
+**Ecosystem:** [Taiwan GIS AI](https://github.com/thorughbred78ai-svg/taiwan-gis-ai) · [Gov Data MCP](https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp) · [Showcase](https://thorughbred78ai-svg.github.io/)
+
+---
+
+<a id="zh-tw"></a>
+
 # AI × ISO 水資源回收中心智慧管理平台（water-ai-iso）
 
 [繁體中文](#繁體中文) | [English](#english)

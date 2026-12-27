@@ -1,0 +1,33 @@
+name: Release-plz
+
+"on":
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: release-plz needs to push the release PR branch,
+# create the git tag and the GitHub release. It never publishes to
+# crates.io (publish = false in release-plz.toml), so no registry
+# token is provided.
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-plz
+  cancel-in-progress: false
+
+jobs:
+  release-plz:
+    name: Release-plz
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run release-plz
+        uses: MarcoIeni/release-plz-action@v0.5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,17 @@
+# release-plz configuration.
+# publish = false: never publish to crates.io. release-plz only
+# maintains CHANGELOG.md, bumps the version via a release PR, and
+# after that PR merges creates the git tag and GitHub release.
+[workspace]
+changelog_update = true
+git_release_enable = true
+git_tag_enable = true
+
+[[package]]
+name = "water-ai-iso"
+publish = false
+changelog_update = true
+git_release_enable = true
+git_tag_enable = true
+git_tag_name = "v{{ version }}"
+git_release_name = "{{ package }} v{{ version }}"

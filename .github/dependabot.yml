@@ -1,3 +1,4 @@
+# Dependabot: Cargo weekly (grouped), GitHub Actions monthly (grouped).
 version: 2
 updates:
   - package-ecosystem: "cargo"

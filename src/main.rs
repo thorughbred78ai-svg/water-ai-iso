@@ -14,8 +14,7 @@
 // 全域記憶體分配器：mimalloc（Microsoft 維護，小體積、高效能；
 // 可用 --no-default-features 關閉，改回系統分配器）。
 #[cfg(feature = "mimalloc")]
-#[global_allocator]
-static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+service_core::define_global_allocator!();
 
 use axum::{
     body::Bytes,
@@ -190,8 +189,8 @@ async fn main() {
         .layer(DefaultBodyLimit::max(MAX_STATE_BYTES))
         .with_state(state);
 
-    let addr = std::env::var("BIND_ADDR").unwrap_or_else(|_| format!("127.0.0.1:{port}"));
-    let listener = match tokio::net::TcpListener::bind(&addr).await {
+    let addr = service_core::resolve_bind(std::env::var("BIND_ADDR").ok().as_deref(), None, port);
+    let listener = match service_core::runtime::make_listener(&addr).await {
         Ok(v) => v,
         Err(e) => { eprintln!("error: cannot bind {addr}: {e} (address already in use or invalid; set PORT or BIND_ADDR to a free address)"); std::process::exit(1); }
     };

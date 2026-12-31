@@ -1,4 +1,4 @@
-# Water AI ISO — Smart wastewater plant management
+# Taiwan Water AI ISO — Smart wastewater plant management
 
 > **Pain point:** Treatment plants juggle ISO process and operations data. This platform brings AI-assisted smart management to reclamation centers.
 

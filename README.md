@@ -39,7 +39,7 @@ curl -L https://github.com/thorughbred78ai-svg/water-ai-iso/releases/download/v1
 
 創作者：**HHHuang**
 
-以桃園市政府水務局轄下 12 座水資源回收中心為情境的智慧管理平台，
+以水務主管機關轄下 12 座水資源回收中心為情境的智慧管理平台，
 原為單檔 HTML，現改為 Rust（axum）單一服務：前端內嵌於 binary，
 狀態由後端持久化至本機 `data/`，不再只依賴瀏覽器 localStorage。
 
@@ -49,7 +49,7 @@ curl -L https://github.com/thorughbred78ai-svg/water-ai-iso/releases/download/v1
 
 ## 功能
 
-- **桃園市總覽**：跨廠區彙整、Leaflet 電子地圖（OpenStreetMap 底圖）、廠區分布與風險狀態
+- **轄區總覽**：跨廠區彙整、Leaflet 電子地圖（OpenStreetMap 底圖）、廠區分布與風險狀態
 - **營運管理**：營運儀表板、SOP 管理、SMP 管理、巡檢管理
   （含 QRCode 巡檢線上填報：`?report=insp&id=...&site=...` 免登入填報模式）
 - **AI 智慧管理**：AI SOP 助理（AI 水資源回收中心專家）、AI 防呆防錯、AI 操作助理、AI Pilot

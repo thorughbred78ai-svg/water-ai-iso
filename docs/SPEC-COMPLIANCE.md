@@ -42,3 +42,14 @@ offline where feasible. Deploy flow: build (low parallelism, pause >=85C) -> res
 - Adopted 2026-12-31 fleet revamp: `docs/PERSONAL-DATA-PROTECTION.md`, `scripts/check_pii.py`, checker `pii:*` items, verify gate pii-scan step.
 - Zero-trust API, rate limit + cumulative anomaly detection, DLP egress scan/redact, data inventory in `docs/PRIVACY.md`; unknown = `cannot_judge`. See PERSONAL-DATA-PROTECTION.md for the full checklist and honest limits.
 - VPN/private-network access (hh-vpn-v1): WireGuard mesh/Tailscale, tailnet ACL least privilege, no public exposure, VPN != authorization; see docs/PERSONAL-DATA-PROTECTION.md.
+
+## hh-benchmark-v1 model benchmark inventory (2026-12-31)
+- Model: `tw-wastewater-mass-balance-mit` v0.1.0 (steady-state mass balance).
+- Benchmark: analytic load + per-unit mass closure + BSM1-scale synthetic
+  scenario + stoichiometry/monotonicity + optimizer checks;
+  `model/benchmark_mass_balance.py`, results `model/benchmark-mass-results.json`,
+  doc `docs/BENCHMARK-MASS-BALANCE.md`.
+- External references (concept only, not bundled): BSM1 (Copp 2002),
+  BSM2 (Alex et al. 2008), textbook O2 stoichiometry.
+- External real-plant accuracy: `cannot_judge` until calibrated with plant
+  records. Synthetic validation is not real-world validation or certification.

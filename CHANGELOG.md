@@ -4,6 +4,7 @@ All notable changes to water-ai-iso are documented here.
 Format: Keep a Changelog; versioning: SemVer.
 
 ## [Unreleased]
+- tw-wastewater-mass-balance-mit v0.1.0: plant-wide per-unit mass balance (BOD/COD/SS/TN/NH3-N/TP), effluent vs user limits, oxygen/energy/carbon/sludge, DO/SRT/anoxic optimizer; BSM1/BSM2-concept benchmark validation (synthetic/analytic, real-plant accuracy cannot_judge). 2026-12-31.
 - hh-spec-v2 unified-spec migration (docs/CI/checker; no behaviour change).
 
 ## Unreleased

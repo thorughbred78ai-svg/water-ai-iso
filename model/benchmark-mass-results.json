@@ -1,0 +1,65 @@
+{
+  "model": "tw-wastewater-mass-balance-mit",
+  "benchmark": "analytic + mass closure + BSM1-scale synthetic scenario + stoichiometry/monotonicity (hh-benchmark-v1)",
+  "external_references": [
+    "BSM1: Copp (2002) IWA benchmark, 5 reactors (2 anoxic + 3 aerobic), avg flow ~18446 m3/d, EQI/OCI concepts",
+    "BSM2: Alex et al. (2008) plant-wide extension with primary clarifier + sludge line",
+    "Textbook stoichiometry: 4.57 kg O2/kg NH3-N nitrified, 2.86 kg O2/kg NO3-N denitrified"
+  ],
+  "checks": [
+    {
+      "name": "analytic_load",
+      "pass": true,
+      "detail": "bod_in=3600.0 kg/d (expect 3600)"
+    },
+    {
+      "name": "mass_closure",
+      "pass": true,
+      "detail": "worst residual=0.0 kg/d"
+    },
+    {
+      "name": "effluent_plausible",
+      "pass": true,
+      "detail": "eff={'bod': 3.85, 'cod': 26.09, 'nh3n': 0.55, 'ss': 8.09, 'tn': 13.84, 'tp': 1.94} removal={'bod': 97.9, 'cod': 92.5, 'nh3n': 98.0, 'ss': 96.0, 'tn': 65.4, 'tp': 61.2}"
+    },
+    {
+      "name": "energy_intensity_plausible",
+      "pass": true,
+      "detail": "kwh_per_m3=0.171"
+    },
+    {
+      "name": "bsm1_scale_scenario",
+      "pass": true,
+      "detail": "eff={'bod': 9.91, 'cod': 51.53, 'nh3n': 0.71, 'ss': 6.89, 'tn': 10.25, 'tp': 2.65} tn_removal=77.2% eqi_like=9006.0"
+    },
+    {
+      "name": "denitrification_oxygen_credit",
+      "pass": true,
+      "detail": "O2 anoxic0=5006.2 anoxic0.5=3640.2 kg/d"
+    },
+    {
+      "name": "do_energy_monotonic",
+      "pass": true,
+      "detail": "kWh DO1=3016.5 DO3=3938.8"
+    },
+    {
+      "name": "nitrification_washout_direction",
+      "pass": true,
+      "detail": "NH3 SRT2=26.28 SRT12=0.63 mg/L"
+    },
+    {
+      "name": "optimizer",
+      "pass": true,
+      "detail": "feasible=60/90 best={'anoxic_fraction': 0.4, 'carbon_co2e_kg_d': 1278.0, 'do_mg_l': 0.8, 'effluent_mg_l': {'bod': 9.06, 'cod': 35.42, 'nh3n': 3.46, 'ss': 11.14, 'tn': 10.56, 'tp': 1.94}, 'saving_pct_vs_base': 25.2, 'srt_days': 6.0, 'total_kwh_d': 2556.0}"
+    },
+    {
+      "name": "missing_cannot_judge",
+      "pass": true,
+      "detail": "status=422"
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "external_real_plant_accuracy": "cannot_judge",
+  "note": "Synthetic/analytic validation only; not BSM dynamic ASM reproduction, not real-plant validation, not certification."
+}

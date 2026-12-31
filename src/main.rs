@@ -167,6 +167,7 @@ async fn delete_state(State(st): State<AppState>, Path(key): Path<String>) -> Re
 // Load/temperature: >=90C defers, >=85C downshifts (see ai_status.rs);
 // unreadable load/temperature is cannot_judge, never "idle/safe".
 mod ai_status;
+mod mass_balance;
 static AI_GATE: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(true);
 async fn ai_status_h() -> axum::Json<serde_json::Value> {
@@ -210,7 +211,7 @@ async fn main() {
         write_lock: Arc::new(Mutex::new(())),
     };
 
-    let app = Router::new().route("/api/ai/status", axum::routing::get(ai_status_h)).route("/api/ai/start", axum::routing::post(ai_start_h)).route("/api/ai/stop", axum::routing::post(ai_stop_h)).route("/api/evidence", axum::routing::get(evidence_h))
+    let app = Router::new().route("/api/ai/status", axum::routing::get(ai_status_h)).route("/api/ai/start", axum::routing::post(ai_start_h)).route("/api/ai/stop", axum::routing::post(ai_stop_h)).route("/api/evidence", axum::routing::get(evidence_h)).route("/api/mass-balance/info", axum::routing::get(mass_balance::info_h)).route("/api/mass-balance/simulate", axum::routing::post(mass_balance::simulate_h)).route("/api/mass-balance/optimize", axum::routing::post(mass_balance::optimize_h))
         .route("/", get(index))
         .route("/healthz", get(healthz))
         .route("/api/state", get(list_state))

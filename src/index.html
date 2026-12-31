@@ -5362,6 +5362,31 @@ else init();
 
 </script>
 <!-- /hh-i18n-v2 -->
+
+<!-- mass-balance-card: tw-wastewater-mass-balance-mit entry (additive, original UI unchanged) -->
+<section id="mass-balance-card" style="margin:16px;padding:16px;border:1px solid #8884;border-radius:12px">
+<h2>污水廠質量平衡 MIT 模型 / Wastewater mass-balance MIT model</h2>
+<p>各單元（初沉→生物→二沉→消毒＋污泥線）BOD/COD/SS/TN/NH3-N/TP 質量平衡、
+放流水限值檢核、曝氣能耗與碳排、DO/SRT 節能優化。合成範例，勿輸入機密/個人資料；
+cannot_judge 不代表達標。文件：docs/MASS-BALANCE.md</p>
+<textarea id="mb-input" rows="6" style="width:100%">{"flow_m3d":20000,"bod_mg_l":180,"cod_mg_l":350,"ss_mg_l":200,"tn_mg_l":40,"nh3n_mg_l":28,"tp_mg_l":5,"do_mg_l":2.0,"srt_days":10,"anoxic_fraction":0.3,"limits_mg_l":{"bod":30,"cod":100,"ss":30,"tn":15,"nh3n":10,"tp":2}}</textarea>
+<p><button type="button" id="mb-run">執行質量平衡 / Run</button>
+<button type="button" id="mb-opt">節能優化 / Optimize</button>
+<a href="/api/mass-balance/info">/api/mass-balance/info</a></p>
+<pre id="mb-out" style="white-space:pre-wrap;max-height:420px;overflow:auto"></pre>
+<script>
+(function(){
+function call(path){var out=document.getElementById('mb-out');out.textContent='...';
+var body;try{body=JSON.parse(document.getElementById('mb-input').value);}
+catch(e){out.textContent='JSON error: '+e;return;}
+fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+.then(function(r){return r.text().then(function(t){out.textContent='HTTP '+r.status+'\n'+t;});})
+.catch(function(e){out.textContent='cannot_judge: '+e;});}
+document.getElementById('mb-run').addEventListener('click',function(){call('/api/mass-balance/simulate');});
+document.getElementById('mb-opt').addEventListener('click',function(){call('/api/mass-balance/optimize');});
+})();
+</script>
+</section>
 </body>
 </html>`;
 }

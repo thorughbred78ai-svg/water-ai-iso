@@ -45,3 +45,14 @@ restricted to `[A-Za-z0-9_-]{1,128}`); unknown GET paths fall back to the
 frontend. There is no backend operations/AI/report API. Redact
 user-entered settings in state values and confirm before writing or
 deleting keys.
+
+## 污水廠質量平衡 / Wastewater mass balance (tw-wastewater-mass-balance-mit)
+
+| 方法 | 路徑 | 說明 | 回應 |
+|---|---|---|---|
+| GET | `/api/mass-balance/info` | 模型說明、限制、合成範例 | JSON |
+| POST | `/api/mass-balance/simulate` | 各單元質量平衡、放流水/限值、能耗/碳排/污泥 | JSON；缺關鍵進流 `422 cannot_judge` |
+| POST | `/api/mass-balance/optimize` | 限值約束下 DO/SRT/缺氧節能搜尋 | JSON；無 limits `422 cannot_judge` |
+
+詳見 `docs/MASS-BALANCE.md` 與 `docs/BENCHMARK-MASS-BALANCE.md`。
+穩態簡化模型，非設計計算/放流許可判定；cannot_judge 不代表達標。

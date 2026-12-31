@@ -341,3 +341,12 @@ By default the server binds `127.0.0.1` on its default port. Set `PORT` to chang
   Offline: local service starts offline; CDN/tiles/upstream data need connectivity.
 - 截圖：docs/screenshot.png 存在，但為改版前擷取、本批未重拍，日夜主題外觀以實機為準（缺口如實）。
 - 授權/作者：MIT · HHHuang。無密鑰、無個資；金鑰一律由使用者本機填入。
+
+## 污水廠質量平衡 MIT 模型 / Wastewater mass-balance MIT model
+
+`tw-wastewater-mass-balance-mit` v0.1.0：各處理單元 BOD/COD/SS/TN/NH3-N/TP
+質量平衡（kg/d，含 Sankey 連結）、放流水與使用者限值比對、氧需求/曝氣能耗/
+碳排/污泥量，以及限值約束下 DO/SRT/缺氧比例節能優化。API：
+`/api/mass-balance/info|simulate|optimize`；文件 `docs/MASS-BALANCE.md`、
+benchmark `docs/BENCHMARK-MASS-BALANCE.md`。穩態簡化模型、合成預設係數，
+非 ASM 動態模擬/設計計算/放流許可判定；缺資料回 `cannot_judge`，不代表達標。
